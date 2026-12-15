@@ -73,6 +73,21 @@ def main():
         if key not in rows or rank >= 0:
             rows[key] = (name, exe, rank, exe_args)
 
+    # extra games the user wants in the list even if Discord does not know them (data/extra.txt: name<TAB>exe)
+    have = {r[0].lower() for r in rows.values()}
+    extra = os.path.join(ROOT, "data", "extra.txt")
+    if os.path.exists(extra):
+        with open(extra, encoding="utf-8") as f:
+            for line in f:
+                line = line.rstrip("\r\n")
+                if not line.strip() or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                name = parts[0].strip()
+                exe = clean_exe(parts[1]) if len(parts) > 1 else clean_exe(name + ".exe")
+                if name and exe and name.lower() not in have:
+                    rows[(name.lower(), exe.lower())] = (name, exe, len(popular), "")
+                    have.add(name.lower())
     items = list(rows.values())
     items.sort(key=lambda r: (0, r[2], r[0].lower()) if r[2] >= 0 else (1, 0, r[0].lower()))
 

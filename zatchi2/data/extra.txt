@@ -1,0 +1,2 @@
+# Extra games not in Discord's list. Format: name<TAB>executable (executable optional)
+Drunken Goddess Reflux	DrunkenGoddessReflux.exe
