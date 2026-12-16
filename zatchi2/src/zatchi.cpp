@@ -420,8 +420,13 @@ static void StartPlaying(int gi) {
     std::wstring rel = g.exe;
     for (auto& c : rel)
         if (c == L'/') c = L'\\';
-    // custom games keep the same path every time, so Discord remembers them once added
-    g_playDir = root + L"\\" + (g.custom ? L"custom\\" + g.name : std::to_wstring(gi));
+    // The folder must be the same every time (Discord remembers a registered game by its path), so it comes from the
+    // game itself, not from its position in the list (which changes whenever the list changes).
+    uint32_t hash = 2166136261u;
+    for (wchar_t c : g.name + L"|" + g.exe) hash = (hash ^ (uint32_t)c) * 16777619u;
+    wchar_t hex[16];
+    wsprintfW(hex, L"%08x", (unsigned)hash);
+    g_playDir = root + L"\\" + (g.custom ? L"custom\\" + g.name : std::wstring(L"g") + hex);
     std::wstring target = g_playDir + L"\\" + rel;
     if (target.size() >= MAX_PATH - 2) {
         MessageBoxW(g_hwnd, L"This game's executable path is too long.", L"zatchi", MB_OK | MB_ICONWARNING);
