@@ -1,2 +1,2 @@
 # Extra games not in Discord's list. One name per line (runs as <name>.exe). Optional: name<TAB>executable
-Drunken Goddess Reflux
+Drunken Goddess Reflux	PUKEY_GODDESS_SHOT_TRICK.exe
